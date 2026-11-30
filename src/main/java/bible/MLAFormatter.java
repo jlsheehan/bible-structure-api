@@ -10,52 +10,8 @@ import java.util.regex.Pattern;
 
 public class MLAFormatter extends AbstractReferenceFormatter {
 
-//    private static final String citationPattern = "(?<book>(?<abbrev>(?<prefix>[1-3][ ])?[A-Z][a-z]{1,5})[\\.])(?<chapVerse>[ ](?<lowRange>(?<startChapter>[1-9][0-9]*)([\\:](?<startVerse>[1-9][0-9]*))?)(?<highRange>(?:[-])(?<endChapter>[1-9][0-9]*)((?:[\\:])(?<endVerse>[1-9][0-9]*))?)?)?";
     private Logger logger = LoggerFactory.getLogger(MLAFormatter.class);
 
-//    @Override
-//    public String formatReference(Reference reference) throws ReferenceIncompleteException, ReferenceNotFoundException {
-//        if (reference.getVerse() == null) throw new ReferenceIncompleteException();
-//        else return String.format("%s. %d:%d", reference.getBookName().getAbbreviation(), reference.getChapter(), reference.getVerse());
-//    }
-
-//    @Override
-//    public String formatChapter(Reference reference) {
-//        return String.format("%s. %d", reference.getBookName().getAbbreviation(), reference.getChapter());
-//    }
-
-//    @Override
-//    public String formatBook(Reference reference) {
-//        return String.format("%s.", reference.getBookName().getAbbreviation());
-//    }
-
-//    @Override
-//    public String formatChapters(Reference reference, Reference endReference) throws BadReferenceException {
-//        if (reference.getBookName().equals(endReference.getBookName())) return String.format("%s. %d-%d", reference.getBookName().getAbbreviation(), reference.getChapter(), endReference.getChapter());
-//        else throw new BadReferenceException();
-//    }
-
-//    @Override
-//    public String formatPassage(Reference reference, Reference endReference) throws BadReferenceException {
-//        if (
-//                reference.getBookName().equals(endReference.getBookName()) &&
-//                reference.getChapter().equals(endReference.getChapter()) &&
-//                reference.getVerse() != null &&
-//                endReference.getVerse() != null) {
-//            logger.info("{}", endReference);
-//            return String.format("%s. %d:%d-%d", reference.getBookName().getAbbreviation(), reference.getChapter(), reference.getVerse(), endReference.getVerse());
-//        } else if (
-//                reference.getBookName().equals(endReference.getBookName()) &&
-//                reference.getVerse() != null &&
-//                endReference.getVerse() != null) {
-//            return String.format("%s. %d:%d-%d:%d", reference.getBookName().getAbbreviation(), reference.getChapter(), reference.getVerse(), endReference.getChapter(), endReference.getVerse());
-//        } else if (
-//                reference.getBookName().equals(endReference.getBookName()) &&
-//                reference.getVerse() == null &&
-//                endReference.getVerse() == null) {
-//            return String.format("%s. %d-%d", reference.getBookName().getAbbreviation(), reference.getChapter(), endReference.getChapter());
-//        } else throw new BadReferenceException();
-//    }
 
     @Override
     public ReferenceBuilder parse(String citationString) throws ReferenceParseException {
