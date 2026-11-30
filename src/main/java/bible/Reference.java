@@ -1,5 +1,8 @@
 package bible;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class Reference implements Comparable<Reference> {
 
     private final BookName bookName;
@@ -28,6 +31,22 @@ public class Reference implements Comparable<Reference> {
 
     public Integer getVerse() {
         return verse;
+    }
+
+    public Map<String,String> templateValues() {
+        Map<String,String> valuesMap = new HashMap<>();
+        valuesMap.put("book", bookName.getTitle());
+        valuesMap.put("abbrev", bookName.getAbbreviation());
+        valuesMap.put("chapter", chapter.toString());
+        if (verse != null) valuesMap.put("verse", verse.toString());
+        return valuesMap;
+    }
+
+    public Map<String,String> templateValuesWith(Reference endReference) {
+        Map<String,String> valuesMap = templateValues();
+        valuesMap.put("endChapter", endReference.getChapter().toString());
+        if (endReference.getVerse() != null) valuesMap.put("endVerse", endReference.getVerse().toString());
+        return valuesMap;
     }
 
     @Override

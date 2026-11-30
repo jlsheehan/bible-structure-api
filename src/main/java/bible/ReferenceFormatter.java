@@ -42,4 +42,5 @@ public interface ReferenceFormatter {
     String formatChapters(Reference reference, Reference endReference) throws BadReferenceException;
 
     ReferenceBuilder parse(String reference) throws ReferenceParseException;
+
 }
